@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">STAY ORGANIZED</p>
+        <h1>Task Management</h1>
+        <p class="subtitle">Plan your work, track progress and meet your deadlines.</p>
+      </div>
+      <span class="api-pill"><span class="dot"></span> API workspace</span>
+    </header>
+
+    <section class="stats" aria-label="Task summary">
+      <article class="stat"><span>Total tasks</span><strong id="totalCount">0</strong></article>
+      <article class="stat"><span>Pending</span><strong id="pendingCount">0</strong></article>
+      <article class="stat"><span>In progress</span><strong id="progressCount">0</strong></article>
+      <article class="stat"><span>Completed</span><strong id="completedCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2 id="formHeading">Create a task</h2><p>Add a task and keep track of it.</p></div>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId" />
+        <div class="form-grid">
+          <label class="wide">Task title *<input id="title" required minlength="2" maxlength="120" placeholder="Example: Complete Node.js assignment" /></label>
+          <label class="wide">Description<textarea id="description" rows="3" placeholder="Add a few details..."></textarea></label>
+          <label>Status<select id="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+          <label>Priority<select id="priority"><option>Medium</option><option>Low</option><option>High</option></select></label>
+          <label>Due date<input id="dueDate" type="date" /></label>
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit" id="saveButton">Add task</button>
+          <button class="secondary hidden" type="button" id="cancelEdit">Cancel</button>
+          <span id="message" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading list-heading">
+        <div><h2>Your tasks</h2><p>Search, filter and sort your tasks.</p></div>
+        <button class="secondary" id="refreshButton" type="button">Refresh</button>
+      </div>
+      <div class="filters">
+        <input id="search" placeholder="Search by title..." />
+        <select id="filterStatus"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+        <select id="filterPriority"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select>
+        <select id="sort"><option value="latest">Newest first</option><option value="oldest">Oldest first</option><option value="dueDate">Due date</option></select>
+      </div>
+      <div id="taskList" class="task-list"><p class="empty">Loading tasks...</p></div>
+    </section>
+    <footer>Task Management System · Node.js · Express · MongoDB</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
